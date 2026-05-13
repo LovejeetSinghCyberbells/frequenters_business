@@ -1,9 +1,9 @@
-import 'package:business_app/screens/constants.dart';
+import 'package:business_app/screens/other/constants.dart';
 import 'package:business_app/screens/auth/select_business_type_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:business_app/screens/constants.dart'; // Adjust the import path as needed
+import 'package:business_app/screens/other/constants.dart'; // Adjust the import path as needed
 
 class OnboardingScreen extends StatefulWidget {
   @override

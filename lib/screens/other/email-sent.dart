@@ -1,7 +1,7 @@
 // ignore_for_file: sized_box_for_whitespace
 
 import 'package:flutter/material.dart';
-import '../../widgets/custom_back_button.dart';
+import '../../../widgets/custom_back_button.dart';
 
 class EmailSent extends StatelessWidget {
   const EmailSent({Key? key}) : super(key: key);

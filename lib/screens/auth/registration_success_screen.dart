@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:business_app/screens/constants.dart';
+import 'package:business_app/screens/other/constants.dart';
 
 class RegistrationSuccessScreen extends StatelessWidget {
   const RegistrationSuccessScreen({Key? key}) : super(key: key);

@@ -1,9 +1,9 @@
-import 'package:business_app/screens/constants.dart';
+import 'package:business_app/screens/other/constants.dart';
 import 'package:business_app/services/business_registration_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../widgets/custom_back_button.dart';
-import '../business_logo.dart';
+import '../other/business_logo.dart';
 
 class OwnerDetailsScreen extends StatefulWidget {
   const OwnerDetailsScreen({Key? key}) : super(key: key);

@@ -26,7 +26,7 @@ import 'package:business_app/screens/settings/privacy_policy_screen.dart';
 import 'package:business_app/screens/auth/select_business_type_screen.dart';
 import 'package:business_app/screens/settings/settings.dart';
 import 'package:business_app/screens/onboarding/splash_screen.dart';
-import 'package:business_app/screens/business_logo.dart';
+import 'package:business_app/screens/other/business_logo.dart';
 import 'package:business_app/screens/profile/staff.dart';
 import 'package:business_app/screens/settings/terms_conditions_screen.dart';
 import 'package:business_app/services/business_registration_provider.dart';

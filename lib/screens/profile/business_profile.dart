@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:business_app/screens/constants.dart';
+import 'package:business_app/screens/other/constants.dart';
 import 'package:business_app/utils/constants.dart';
 import 'package:business_app/widgets/custom_back_button.dart';
 import 'package:flutter/material.dart';

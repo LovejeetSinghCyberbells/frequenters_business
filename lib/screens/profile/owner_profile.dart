@@ -1,6 +1,6 @@
 import 'package:business_app/widgets/custom_back_button.dart';
 import 'package:flutter/material.dart';
-import '../constants.dart'; // Make sure this is your constants.dart path
+import '../other/constants.dart'; // Make sure this is your constants.dart path
 
 class UpdateOwnerDetailsScreen extends StatefulWidget {
   const UpdateOwnerDetailsScreen({super.key});

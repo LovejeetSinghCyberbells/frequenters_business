@@ -1,4 +1,4 @@
-import 'package:business_app/screens/points_success_screen.dart';
+import 'package:business_app/screens/checkin/points_success_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 

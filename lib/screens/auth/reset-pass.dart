@@ -1,4 +1,4 @@
-import 'package:business_app/screens/email-sent.dart';
+import 'package:business_app/screens/other/email-sent.dart';
 import 'package:flutter/material.dart';
 
 class ResetPasswordScreen extends StatefulWidget {

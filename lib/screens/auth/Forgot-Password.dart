@@ -1,5 +1,5 @@
-import 'package:business_app/screens/constants.dart';
-import 'package:business_app/screens/email-sent.dart';
+import 'package:business_app/screens/other/constants.dart';
+import 'package:business_app/screens/other/email-sent.dart';
 import 'package:business_app/utils/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;

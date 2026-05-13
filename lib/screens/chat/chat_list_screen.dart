@@ -2,7 +2,7 @@ import 'package:business_app/widgets/custom_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:business_app/models/chat_message.dart';
 import 'package:business_app/services/chat_service.dart';
-import 'package:business_app/screens/compose_message_screen.dart';
+import 'package:business_app/screens/other/compose_message_screen.dart';
 import 'package:business_app/screens/chat/chat_detail_screen.dart';
 
 class ChatListScreen extends StatefulWidget {

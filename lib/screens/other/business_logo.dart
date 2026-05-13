@@ -1,5 +1,5 @@
 import 'dart:io'; // For File class
-import 'package:business_app/screens/constants.dart';
+import 'package:business_app/screens/other/constants.dart';
 import 'package:business_app/services/business_registration_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons/lucide_icons.dart';

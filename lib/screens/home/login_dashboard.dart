@@ -37,14 +37,15 @@ class _DashboardState extends State<Dashboard> {
           'solidSpots': [
             FlSpot(0, 320),
             FlSpot(1, 410),
+            FlSpot(2, 280),
           ],
-          'dashedSpots': [FlSpot(1, 410), FlSpot(2, 280), FlSpot(3, 460)],
+          'dashedSpots': [FlSpot(2, 280), FlSpot(3, 320)],
           'maxX': 3.0,
           'maxY': 500.0,
           'yInterval': 100.0,
           'yMax': 500.0,
-          'highlightX': 1.0,
-          'highlightLabel': '\$410',
+          'highlightX': 2.0,
+          'highlightLabel': '\$280',
           'labels': ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
         };
       case 'Quarterly':
@@ -52,14 +53,15 @@ class _DashboardState extends State<Dashboard> {
           'solidSpots': [
             FlSpot(0, 1200),
             FlSpot(1, 1800),
+            FlSpot(2, 900),
           ],
-          'dashedSpots': [FlSpot(1, 1800), FlSpot(2, 1500), FlSpot(3, 2200)],
+          'dashedSpots': [FlSpot(2, 900), FlSpot(3, 1200)],
           'maxX': 3.0,
           'maxY': 2500.0,
           'yInterval': 500.0,
           'yMax': 2500.0,
-          'highlightX': 1.0,
-          'highlightLabel': '\$1.8K',
+          'highlightX': 2.0,
+          'highlightLabel': '\$900',
           'labels': ['Q1', 'Q2', 'Q3', 'Q4'],
         };
       case 'Yearly':
@@ -71,22 +73,22 @@ class _DashboardState extends State<Dashboard> {
             FlSpot(3, 5500),
             FlSpot(4, 4800),
             FlSpot(5, 6000),
+            FlSpot(6, 3000),
+            FlSpot(7, 4600),
           ],
           'dashedSpots': [
-            FlSpot(5, 6000),
-            FlSpot(6, 5200),
             FlSpot(7, 4600),
-            FlSpot(8, 5800),
+            FlSpot(8, 4800),
             FlSpot(9, 4200),
-            FlSpot(10, 5500),
-            FlSpot(11, 6500),
+            FlSpot(10, 4500),
+            FlSpot(11, 5000),
           ],
           'maxX': 11.0,
           'maxY': 8000.0,
           'yInterval': 2000.0,
           'yMax': 8000.0,
-          'highlightX': 5.0,
-          'highlightLabel': '\$6K',
+          'highlightX': 7.0,
+          'highlightLabel': '\$4.6K',
           'labels': [
             'Jan',
             'Feb',
@@ -105,21 +107,23 @@ class _DashboardState extends State<Dashboard> {
       default:
         return {
           'solidSpots': [
-            FlSpot(0, 410), FlSpot(1, 330), FlSpot(2, 440),
-            FlSpot(3, 380), // stops at highlightX=3
-          ],
-          'dashedSpots': [
+            FlSpot(0, 410),
+            FlSpot(1, 330),
+            FlSpot(2, 440),
             FlSpot(3, 380),
             FlSpot(4, 285),
-            FlSpot(5, 390),
-            FlSpot(6, 466),
+          ],
+          'dashedSpots': [
+            FlSpot(4, 285),
+            FlSpot(5, 320),
+            FlSpot(6, 366),
           ],
           'maxX': 6.0,
           'maxY': 500.0,
           'yInterval': 100.0,
           'yMax': 500.0,
-          'highlightX': 3.0,
-          'highlightLabel': '\$380',
+          'highlightX': 4.0,
+          'highlightLabel': '\$285',
           'labels': ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
         };
     }
@@ -146,8 +150,7 @@ class _DashboardState extends State<Dashboard> {
       debugPrint('Auth token retrieved successfully');
 
       final response = await http.get(
-        Uri.parse(
-            '${ApiConstants.baseUrl}/business/dashboard'),
+        Uri.parse('${ApiConstants.baseUrl}/business/dashboard'),
         headers: {
           'Authorization': 'Bearer $token',
           'Accept': 'application/json',
@@ -909,6 +912,7 @@ class _DashboardState extends State<Dashboard> {
                               );
                             },
                           ),
+
                           belowBarData: BarAreaData(
                             show: true,
                             gradient: LinearGradient(
@@ -921,6 +925,16 @@ class _DashboardState extends State<Dashboard> {
                               end: Alignment.bottomCenter,
                             ),
                           ),
+                        ),
+                        LineChartBarData(
+                          spots: List<FlSpot>.from(_chartConfig['dashedSpots']),
+                          isCurved: true,
+                          color: Colors.teal.shade700,
+                          barWidth: 3,
+                          isStrokeCapRound: true,
+                          dashArray: [6, 4], // 👈 makes it dashed
+                          dotData: FlDotData(show: false),
+                          belowBarData: BarAreaData(show: false),
                         ),
                       ],
                     ),
