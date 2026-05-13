@@ -1,3 +1,5 @@
+import 'package:business_app/utils/constants.dart';
+import 'package:business_app/widgets/custom_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,7 +34,7 @@ class _CollaborationListScreenState extends State<CollaborationListScreen> {
 
       final prefs = await SharedPreferences.getInstance();
       final token = prefs.getString('auth_token');
-      final businessId = prefs.getString('business_id');
+      final businessId = prefs.getInt('business_id');
 
       if (token == null || businessId == null) {
         throw Exception('Authentication token or business ID not found');
@@ -40,7 +42,7 @@ class _CollaborationListScreenState extends State<CollaborationListScreen> {
 
       final response = await http.get(
         Uri.parse(
-            'https://dev.frequenters.com/api/business/collaboration/$businessId'),
+            '${ApiConstants.baseUrl}/business/collaboration/$businessId'),
         headers: {
           'Authorization': 'Bearer $token',
           'Accept': 'application/json',
@@ -87,10 +89,7 @@ class _CollaborationListScreenState extends State<CollaborationListScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.pop(context),
-        ),
+        leading:CustomBackButton(size: 35,),
         title: const Text(
           'Collaboration List',
           style: TextStyle(color: Colors.black),

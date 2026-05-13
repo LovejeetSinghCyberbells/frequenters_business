@@ -1,11 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:business_app/utils/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/foundation.dart';
 
 class BusinessRegistrationService {
-  static const String baseUrl = 'https://dev.frequenters.com';
+  // static const String baseUrl = 'https://6b3d-182-75-59-122.ngrok-free.app';
 
   Future<bool> registerBusiness({
     required String name,
@@ -27,7 +28,7 @@ class BusinessRegistrationService {
     String? logo,
   }) async {
     try {
-      final uri = Uri.parse('$baseUrl/api/register/business');
+      final uri = Uri.parse('${ApiConstants.baseUrl}/register/business');
       debugPrint('🌐 Making request to: $uri');
 
       // Generate a random password for initial registration

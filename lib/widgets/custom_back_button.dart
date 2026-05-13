@@ -12,13 +12,15 @@ class CustomBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onPressed ?? () => Navigator.pop(context),
-      child: Image.asset(
+    return IconButton(
+      constraints: const BoxConstraints(), 
+      padding: const EdgeInsets.all(8), 
+      icon: Image.asset(
         'assets/images/back_arrow.png',
         width: size,
         height: size,
       ),
+      onPressed: onPressed ?? () => Navigator.pop(context),
     );
   }
 }

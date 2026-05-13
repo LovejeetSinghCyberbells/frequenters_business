@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:business_app/screens/chat_detail_screen.dart';
+import 'package:business_app/screens/chat/chat_detail_screen.dart';
 import 'package:business_app/services/chat_service.dart';
 
 class ComposeMessageScreen extends StatefulWidget {

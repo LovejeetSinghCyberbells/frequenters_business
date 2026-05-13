@@ -1,3 +1,4 @@
+import 'package:business_app/utils/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -74,7 +75,7 @@ class _EventsListScreenState extends State<EventsListScreen> {
       }
 
       final response = await http.get(
-        Uri.parse('https://dev.frequenters.com/api/business/event-listing'),
+        Uri.parse('${ApiConstants.baseUrl}/business/event-listing'),
         headers: {
           'Authorization': 'Bearer $token',
           'Accept': 'application/json',
@@ -125,35 +126,18 @@ class _EventsListScreenState extends State<EventsListScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFF005B71),
         elevation: 0,
         title: const Text(
           'Events',
           style: TextStyle(
-            color: Colors.black,
+            color: Colors.white,
             fontSize: 18,
             fontWeight: FontWeight.w600,
           ),
         ),
         centerTitle: true,
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 16),
-          child: Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.white,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  spreadRadius: 1,
-                  blurRadius: 10,
-                  offset: const Offset(0, 1),
-                ),
-              ],
-            ),
-            child: const CustomBackButton(),
-          ),
-        ),
+        leading: CustomBackButton(size: 35,),
       ),
       body: Column(
         children: [
@@ -305,7 +289,11 @@ class _EventsListScreenState extends State<EventsListScreen> {
           Navigator.pushNamed(context, '/createEvent');
         },
         backgroundColor: const Color(0xFF0D5C6C),
-        child: const Icon(Icons.add),
+        child: const Icon(
+          Icons.add,
+          size: 24,
+          color: Colors.white,
+        ),
       ),
     );
   }

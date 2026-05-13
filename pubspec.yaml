@@ -27,6 +27,7 @@ dependencies:
   permission_handler: ^12.0.0+1
 
   mobile_scanner: ^7.0.1
+  url_launcher: ^6.3.2
 
 
 
@@ -38,6 +39,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/images/
     - assets/images/logo.png
     - assets/images/logo_bg.png
     - assets/images/start_date.png
@@ -60,5 +62,6 @@ flutter:
     - assets/images/date.png
     - assets/images/upload.png
     - assets/images/Back.png
+    - assets/images/back_arrow.png
     - assets/images/profile_bg.png
     

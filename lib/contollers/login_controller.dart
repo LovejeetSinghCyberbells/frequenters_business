@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:business_app/api/api_service.dart';
+import 'package:business_app/utils/auth_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginController {
@@ -15,10 +18,8 @@ class LoginController {
           user['id'].toString();
       final userId = user['id'].toString();
 
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString('auth_token', token);
-      await prefs.setString('business_id', businessId);
-      await prefs.setString('user_id', userId);
+      AuthService.saveAuthData(
+          token, int.parse(businessId), userId, user, true);
 
       print('User ID saved: $userId');
       print('Business ID saved: $businessId');

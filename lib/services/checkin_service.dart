@@ -1,11 +1,12 @@
 import 'dart:convert';
+import 'package:business_app/utils/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/foundation.dart';
 import 'package:business_app/utils/auth_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CheckinService {
-  static const String baseUrl = 'https://dev.frequenters.com';
+  // static const String baseUrl = 'https://181a-182-75-59-122.ngrok-free.app';
 
   static Future<int> _getBusinessId() async {
     try {
@@ -16,28 +17,28 @@ class CheckinService {
       debugPrint('Available SharedPreferences keys: $keys');
 
       // Try different ways to get the business_id
-      var businessId;
+      // var businessId;
 
       // Try as string first
-      final businessIdStr = prefs.getString('business_id');
-      debugPrint('business_id from SharedPreferences (string): $businessIdStr');
+      final businessId = prefs.getInt('business_id');
+      debugPrint('business_id from SharedPreferences (string): $businessId');
 
-      if (businessIdStr != null) {
-        // Try to parse the string to int
-        try {
-          businessId = int.parse(businessIdStr);
-          debugPrint(
-              'Successfully parsed business_id string to int: $businessId');
-        } catch (e) {
-          debugPrint('Failed to parse business_id string to int: $e');
-        }
-      }
+      // if (businessIdStr != null) {
+      //   // Try to parse the string to int
+      //   try {
+      //     businessId = int.parse(businessIdStr);
+      //     debugPrint(
+      //         'Successfully parsed business_id string to int: $businessId');
+      //   } catch (e) {
+      //     debugPrint('Failed to parse business_id string to int: $e');
+      //   }
+      // }
 
       // If string parsing failed, try getting as int
-      if (businessId == null) {
-        businessId = prefs.getInt('business_id');
-        debugPrint('business_id from SharedPreferences (int): $businessId');
-      }
+      // if (businessId == null) {
+      //   businessId = prefs.getInt('business_id');
+      //   debugPrint('business_id from SharedPreferences (int): $businessId');
+      // }
 
       // Final validation
       if (businessId == null || businessId <= 0) {
@@ -87,7 +88,7 @@ class CheckinService {
       debugPrint('Request body: $requestBody');
 
       final response = await http.post(
-        Uri.parse('$baseUrl/api/checkin/customer'),
+        Uri.parse('${ApiConstants.baseUrl}/checkin/customer'),
         headers: {
           'Authorization': 'Bearer $token',
           'Accept': 'application/json',
@@ -133,7 +134,7 @@ class CheckinService {
       }
 
       final response = await http.post(
-        Uri.parse('$baseUrl/api/checkin/by-uid'),
+        Uri.parse('${ApiConstants.baseUrl}/checkin/by-uid'),
         headers: {
           'Authorization': 'Bearer $token',
           'Accept': 'application/json',

@@ -1,3 +1,4 @@
+import 'package:business_app/utils/constants.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:http/http.dart' as http;
@@ -109,9 +110,9 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
     return '$formattedDate • $formattedTime';
   }
 
-  Future<String?> _getBusinessId() async {
+  Future<int?> _getBusinessId() async {
     final prefs = await SharedPreferences.getInstance();
-    String? businessId = prefs.getString('business_id');
+    int? businessId = prefs.getInt('business_id');
 
     if (businessId == null) {
       // Try to fetch from API
@@ -120,7 +121,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
 
       try {
         final response = await http.get(
-          Uri.parse('https://dev.frequenters.com/api/me'),
+          Uri.parse('${ApiConstants.baseUrl}/me'),
           headers: {
             'Authorization': 'Bearer $token',
             'Accept': 'application/json',
@@ -129,11 +130,11 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
 
         if (response.statusCode == 200) {
           final data = json.decode(response.body);
-          businessId = data['business_profile']?['business_id']?.toString() ??
+          businessId = data['business_profile']?['business_id'] ??
               data['id']?.toString();
 
           if (businessId != null) {
-            await prefs.setString('business_id', businessId);
+            await prefs.setInt('business_id', businessId);
           }
         }
       } catch (e) {
@@ -183,7 +184,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
 
       final request = http.MultipartRequest(
         'POST',
-        Uri.parse('https://dev.frequenters.com/api/business/events'),
+        Uri.parse('${ApiConstants.baseUrl}/business/events'),
       );
 
       request.headers.addAll({
@@ -193,7 +194,7 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
 
       // Add text fields with exact field names from API
       request.fields.addAll({
-        'business_id': businessId,
+        'business_id': (businessId ?? 0).toString(),
         'event_name': _eventNameController.text,
         'event_description': _eventDescriptionController.text,
         'venue_name': _venueNameController.text,
@@ -328,34 +329,13 @@ class _CreateEventScreenState extends State<CreateEventScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color(0xFF005B71),
         elevation: 0,
+        leading:  CustomBackButton(size: 35,),
+        centerTitle: true,
         title: const Text(
           'Create Event',
-          style: TextStyle(
-            color: Colors.black,
-            fontSize: 18,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        centerTitle: true,
-        leading: Padding(
-          padding: const EdgeInsets.only(left: 16),
-          child: Container(
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.white,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  spreadRadius: 1,
-                  blurRadius: 10,
-                  offset: const Offset(0, 1),
-                ),
-              ],
-            ),
-            child: const CustomBackButton(),
-          ),
+          style: TextStyle(color: Colors.white),
         ),
       ),
       body: SingleChildScrollView(

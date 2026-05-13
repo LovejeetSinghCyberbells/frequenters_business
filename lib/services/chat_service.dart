@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:business_app/utils/constants.dart';
 import 'package:http/http.dart' as http;
 import 'package:flutter/foundation.dart';
 import 'package:business_app/models/chat_message.dart';
@@ -7,7 +8,7 @@ import 'package:business_app/utils/auth_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ChatService {
-  static const String baseUrl = 'https://dev.frequenters.com';
+  // static const String baseUrl = 'https://6b3d-182-75-59-122.ngrok-free.app';
   static int? _currentUserId;
   static final Map<int, Function(ChatDetailMessage)> _messageCallbacks = {};
   static final Map<int, bool> _pollingActive = {};
@@ -22,12 +23,12 @@ class ChatService {
       debugPrint('Available SharedPreferences keys: $keys');
 
       // Try different ways to get the ID
-      String? businessIdStr = prefs.getString('business_id');
+      int? businessIdStr = prefs.getInt('business_id');
       debugPrint('business_id from SharedPreferences (string): $businessIdStr');
 
       if (businessIdStr != null) {
         try {
-          _currentUserId = int.parse(businessIdStr);
+          _currentUserId = businessIdStr;
           debugPrint(
               'Successfully parsed business_id string to int: $_currentUserId');
         } catch (e) {
@@ -93,7 +94,7 @@ class ChatService {
       }
       debugPrint('Auth token retrieved successfully');
 
-      final url = '$baseUrl/api/customer-business/chat/list';
+      final url = '${ApiConstants.baseUrl}/customer-business/chat/list';
       debugPrint('Fetching chat list from: $url');
 
       final response = await http.get(
@@ -158,7 +159,7 @@ class ChatService {
           'Business App: Fetching chat history with customer ID: $receiverId');
       debugPrint('Current business ID: $_currentUserId');
 
-      final url = '$baseUrl/api/chat/messages/$receiverId';
+      final url = '${ApiConstants.baseUrl}/chat/messages/$receiverId';
       debugPrint('Request URL: $url');
 
       final response = await http.get(
@@ -228,7 +229,7 @@ class ChatService {
 
       debugPrint('Sending message to receiver ID: $receiverId');
       final response = await http.post(
-        Uri.parse('$baseUrl/api/business/chat/send'),
+        Uri.parse('${ApiConstants.baseUrl}/business/chat/send'),
         headers: {
           'Authorization': 'Bearer $token',
           'Accept': 'application/json',
@@ -269,7 +270,7 @@ class ChatService {
       }
 
       final response = await http.post(
-        Uri.parse('$baseUrl/api/customer-business/broadcast'),
+        Uri.parse('${ApiConstants.baseUrl}/customer-business/broadcast'),
         headers: {
           'Authorization': 'Bearer $token',
           'Accept': 'application/json',

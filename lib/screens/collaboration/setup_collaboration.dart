@@ -1,3 +1,5 @@
+import 'package:business_app/utils/constants.dart';
+import 'package:business_app/widgets/custom_back_button.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -82,7 +84,7 @@ class _SetupCollaborationScreenState extends State<SetupCollaborationScreen> {
 
       final response = await http.post(
         Uri.parse(
-            'https://dev.frequenters.com/api/business/collaboration-post'),
+            '${ApiConstants.baseUrl}/business/collaboration-post'),
         headers: {
           'Authorization': 'Bearer $token',
           'Accept': 'application/json',
@@ -171,10 +173,7 @@ class _SetupCollaborationScreenState extends State<SetupCollaborationScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.pop(context),
-        ),
+        leading: CustomBackButton(size: 35,),
         title: const Text(
           'Set Up Collaboration',
           style: TextStyle(color: Colors.black),
